@@ -1,5 +1,17 @@
 const projects = [
   {
+    title: "Expense Tracker",
+    description: "A clean, responsive, and offline-first expense tracker built with vanilla HTML, CSS & JavaScript.",
+    thumbnail: "assets/expense-tracker.png",
+    live: "https://abdurrahman101bd.github.io/JavaScript/expense-tracker",
+    repo: "https://github.com/abdurrahman101bd/JavaScript/tree/main/expense-tracker"
+  },{
+    title: "BMI Calculator",
+    description: "A modern, responsive, and accessible Body Mass Index (BMI) calculator built with vanilla HTML, CSS, and JavaScript.",
+    thumbnail: "assets/bmi-calculator.png",
+    live: "https://abdurrahman101bd.github.io/JavaScript/bmi-calculator",
+    repo: "https://github.com/abdurrahman101bd/JavaScript/tree/main/bmi-calculator"
+  },{
     title: "Age Calculator",
     description: "A sleek, fully responsive age calculator built with vanilla JavaScript — featuring day/month/year breakdown, total time lived, next birthday countdown, and a warm emerald aesthetic.",
     thumbnail: "assets/age-calculator.png",

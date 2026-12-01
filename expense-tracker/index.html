@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <i class="fas fa-wallet brand-icon"></i>
+        <span>Expense Tracker</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="theme" class="theme-btn btn" type="button" aria-label="Toggle theme">
+          <i id="theme-icon" class="fas fa-moon"></i>
+        </button>
+        <button id="clear-all" class="clear-all-btn btn" type="button">
+          <i class="fas fa-trash-alt"></i>
+          <span>Clear All</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon balance-icon"><i class="fas fa-wallet"></i></div>
+        <div>
+          <div class="stat-label">Total Balance</div>
+          <div id="total-balance" class="stat-value balance">$0.00</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon income-icon"><i class="fas fa-arrow-down"></i></div>
+        <div>
+          <div class="stat-label">Total Income</div>
+          <div id="total-income" class="stat-value income">$0.00</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon expense-icon"><i class="fas fa-arrow-up"></i></div>
+        <div>
+          <div class="stat-label">Total Expenses</div>
+          <div id="total-expense" class="stat-value expense">$0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      <!-- Left Column -->
+      <div class="left-column">
+        <form class="add-form" id="add-form" novalidate>
+          <h3>
+            <i class="fas fa-plus-circle" style="color: var(--accent);"></i>
+            <span id="form-title">Add Transaction</span>
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="description-input">Description</label>
+              <input type="text" id="description-input" placeholder="e.g. Groceries" maxlength="80" autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+              <label for="amount-input">Amount</label>
+              <input type="number" id="amount-input" placeholder="0.00" step="0.01" min="0.01" max="1000000000" />
+            </div>
+
+            <div class="form-group">
+              <label for="category-select">Category</label>
+              <select id="category-select">
+                <option value="food">Food</option>
+                <option value="transport">Transport</option>
+                <option value="shopping">Shopping</option>
+                <option value="bills">Bills</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="health">Health</option>
+                <option value="education">Education</option>
+                <option value="salary">Salary</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-add" id="add-button">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+
+          <div class="type-row">
+            <label class="type-option">
+              <input type="radio" name="type" value="expense" checked />
+              <span>Expense</span>
+            </label>
+            <label class="type-option">
+              <input type="radio" name="type" value="income" />
+              <span>Income</span>
+            </label>
+            <button type="button" id="cancel-edit" class="btn-cancel" hidden>
+              <i class="fas fa-times"></i> Cancel
+            </button>
+          </div>
+        </form>
+
+        <div class="chart-card">
+          <h3>
+            <i class="fas fa-chart-pie" style="color: var(--accent);"></i>
+            Spending by Category
+          </h3>
+          <div class="chart-container">
+            <canvas id="category-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column">
+        <div class="expenses-header">
+          <h3>
+            <i class="fas fa-list" style="color: var(--accent);"></i>
+            Transactions <span class="count-badge" id="transaction-count">0</span>
+          </h3>
+
+          <div class="filter-group">
+            <select id="filter-category">
+              <option value="all">All Categories</option>
+              <option value="food">Food</option>
+              <option value="transport">Transport</option>
+              <option value="shopping">Shopping</option>
+              <option value="bills">Bills</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="health">Health</option>
+              <option value="education">Education</option>
+              <option value="salary">Salary</option>
+              <option value="other">Other</option>
+            </select>
+
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="expense">Expenses</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="expenses-list" class="expenses-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirm Dialog -->
+  <div class="modal-overlay" id="confirm-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message">
+      <div class="modal-icon" id="modal-icon">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+      <h3 id="modal-title" class="modal-title">Are you sure?</h3>
+      <p id="modal-message" class="modal-message">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-btn-cancel" id="modal-cancel">
+          Cancel
+        </button>
+        <button type="button" class="modal-btn modal-btn-confirm" id="modal-confirm">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

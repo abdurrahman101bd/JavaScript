@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <title>BMI Calculator — Check Your Body Mass Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <div class="app">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+      <i id="theme-icon" class="fas fa-moon"></i>
+    </button>
+  
+    <div class="bmi-card">
+      <header class="card-header">
+        <div class="header-icon"><i class="fas fa-heart-pulse"></i></div>
+        <h1>BMI Calculator</h1>
+        <p class="subtitle">Enter your height and weight to check your Body Mass Index</p>
+      </header>
+  
+      <div class="landscape-grid">
+        <!-- LEFT: Form -->
+        <div class="form-column">
+          <div class="unit-switch" role="tablist" aria-label="Measurement units">
+            <button type="button" id="unit-metric" class="unit-btn active" role="tab" aria-selected="true">
+              <i class="fas fa-ruler"></i> Metric
+            </button>
+            <button type="button" id="unit-imperial" class="unit-btn" role="tab" aria-selected="false">
+              <i class="fas fa-ruler-combined"></i> Imperial
+            </button>
+          </div>
+  
+          <form id="bmi-form" novalidate>
+            <div id="metric-fields" class="fields">
+              <div class="input-group">
+                <label for="height-cm"><i class="fas fa-arrows-up-down"></i> Height (cm)</label>
+                <div class="input-wrap">
+                  <input type="number" id="height-cm" placeholder="e.g. 170" min="50" max="300" step="any" inputmode="decimal" />
+                  <span class="unit-tag">cm</span>
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="weight-kg"><i class="fas fa-weight-scale"></i> Weight (kg)</label>
+                <div class="input-wrap">
+                  <input type="number" id="weight-kg" placeholder="e.g. 65" min="10" max="500" step="any" inputmode="decimal" />
+                  <span class="unit-tag">kg</span>
+                </div>
+              </div>
+            </div>
+  
+            <div id="imperial-fields" class="fields hidden">
+              <div class="input-group">
+                <label><i class="fas fa-arrows-up-down"></i> Height (ft &amp; in)</label>
+                <div class="dual-input">
+                  <div class="input-wrap">
+                    <input type="number" id="height-ft" placeholder="Feet" min="1" max="9" step="1" inputmode="numeric" />
+                    <span class="unit-tag">ft</span>
+                  </div>
+                  <div class="input-wrap">
+                    <input type="number" id="height-in" placeholder="Inches" min="0" max="11.9" step="any" inputmode="decimal" />
+                    <span class="unit-tag">in</span>
+                  </div>
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="weight-lbs"><i class="fas fa-weight-scale"></i> Weight (lbs)</label>
+                <div class="input-wrap">
+                  <input type="number" id="weight-lbs" placeholder="e.g. 143" min="20" max="1100" step="any" inputmode="decimal" />
+                  <span class="unit-tag">lbs</span>
+                </div>
+              </div>
+            </div>
+  
+            <div class="btn-group">
+              <button type="submit" class="btn btn-calculate">
+                <i class="fas fa-calculator"></i> Calculate BMI
+              </button>
+              <button type="button" id="reset-btn" class="btn btn-reset" aria-label="Reset form">
+                <i class="fas fa-rotate-left"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+  
+        <!-- RIGHT: Result -->
+        <div class="result-column">
+          <div id="result-box" class="result-box">
+            <div class="result-top">
+              <div class="bmi-score">
+                <span class="score-label">Your BMI</span>
+                <strong id="bmi-value">--</strong>
+              </div>
+              <div id="bmi-badge" class="bmi-badge">
+                <i class="fas fa-circle-info"></i>
+                <span id="bmi-category">Waiting for input</span>
+              </div>
+            </div>
+  
+            <div id="health-tip" class="health-tip">
+              <i class="fas fa-lightbulb"></i>
+              <span>Enter your height and weight to see health insights.</span>
+            </div>
+  
+            <div class="indicator-wrapper">
+              <div class="indicator-bar">
+                <span class="seg underweight" title="Underweight (< 18.5)"></span>
+                <span class="seg normal" title="Normal (18.5 – 24.9)"></span>
+                <span class="seg overweight" title="Overweight (25 – 29.9)"></span>
+                <span class="seg obese" title="Obese (30+)"></span>
+                <div id="bmi-pointer" class="bmi-pointer" style="left: 0%;">
+                  <span class="pointer-dot"></span>
+                </div>
+              </div>
+              <div class="scale-labels">
+                <span>0</span>
+                <span>18.5</span>
+                <span>25</span>
+                <span>30</span>
+                <span>40+</span>
+              </div>
+            </div>
+  
+            <div class="legend">
+              <span class="legend-item"><i class="dot underweight"></i> Underweight</span>
+              <span class="legend-item"><i class="dot normal"></i> Normal</span>
+              <span class="legend-item"><i class="dot overweight"></i> Overweight</span>
+              <span class="legend-item"><i class="dot obese"></i> Obese</span>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <p class="footer-note">
+        <i class="fas fa-circle-info"></i>
+        BMI is a general guide, not a medical diagnosis. Consult a doctor for personalized advice.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
