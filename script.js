@@ -1,5 +1,23 @@
 const projects = [
   {
+    title: "🕷️ Procedural Spider Cursor",
+    description: "A highly interactive, physics-based procedural spider that follows your cursor, complete with real-time Inverse Kinematics (IK) legs and a generated spider web background.",
+    thumbnail: "assets/spider-cursor.png",
+    live: "https://abdurrahman101bd.github.io/JavaScript/spider-cursor",
+    repo: "https://github.com/abdurrahman101bd/JavaScript/tree/main/spider-cursor"
+  },{
+    title: "🕷️ Spider Clock",
+    description: "A spooky, interactive, and beautifully crafted SVG clock featuring a spider whose legs morph into the clock's hands, powered by GSAP and MorphSVG.",
+    thumbnail: "assets/spider-clock.png",
+    live: "https://abdurrahman101bd.github.io/JavaScript/spider-clock",
+    repo: "https://github.com/abdurrahman101bd/JavaScript/tree/main/spider-clock"
+  },{
+    title: "❤️ Do You Love Me?",
+    description: "A playful, interactive web experience to ask that special someone the big question — with 3D canvas animations, falling hearts, and a secret letter.",
+    thumbnail: "assets/do-you-love-me.png",
+    live: "https://abdurrahman101bd.github.io/JavaScript/do-you-love-me",
+    repo: "https://github.com/abdurrahman101bd/JavaScript/tree/main/do-you-love-me"
+  },{
     title: "Expense Tracker",
     description: "A clean, responsive, and offline-first expense tracker built with vanilla HTML, CSS & JavaScript.",
     thumbnail: "assets/expense-tracker.png",
